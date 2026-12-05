@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf5e8">
+  <meta name="description" content="Search for studies cited by Audio Epilepsy Digest, or suggest a study for a future episode.">
+  <link rel="canonical" href="https://audioepilepsydigest.com/poster/">
+  <link rel="stylesheet" href="poster.css">
+  <title>Is your study featured on AED?</title>
+</head>
+<body>
+  <script>if (new URLSearchParams(location.search).has('display')) document.body.classList.add('display');</script>
+  <div class="page">
+    <header class="masthead">
+      <a class="brand" href="https://audioepilepsydigest.com/">Audio Epilepsy Digest</a>
+      <a class="screen-link" href="?display">Poster display</a>
+    </header>
+    <main>
+      <section class="hero" aria-labelledby="headline">
+        <div>
+          <h1 id="headline">Is your study featured on <em>AED?</em></h1>
+          <p class="intro">Find studies cited in the podcast by searching an author’s last name.</p>
+        </div>
+        <figure class="scan">
+          <a href="https://audioepilepsydigest.com/poster/"><img src="qr.svg" width="420" height="420" alt="QR code for the AED study lookup"></a>
+          <figcaption>Scan to search on your phone</figcaption>
+          <a class="address" href="https://audioepilepsydigest.com/poster/">audioepilepsydigest.com/poster</a>
+        </figure>
+      </section>
+
+      <div class="interaction">
+        <section class="lookup" aria-label="Study search">
+          <form id="lookup">
+            <label for="surname">Author’s last name</label>
+            <div class="field">
+              <input type="search" id="surname" autocomplete="family-name" placeholder="e.g. Harrison" maxlength="120" required>
+              <button>Search</button>
+            </div>
+          </form>
+          <p id="status" role="status"></p>
+          <div id="matches"></div>
+          <noscript><p>Enable JavaScript to search. You can also browse the <a href="https://audioepilepsydigest.com/ai-source-review.html">AED source reviews</a>.</p></noscript>
+        </section>
+        <section class="suggest" id="suggest">
+          <h2>Suggest a study</h2>
+          <p>Share a link to a paper, preprint, or conference abstract for a future episode.</p>
+          <form id="suggestion">
+            <label for="study-url">Study link</label>
+            <div class="field">
+              <input type="url" id="study-url" placeholder="https://…" inputmode="url" maxlength="2000" aria-describedby="suggestion-help" required>
+              <button>Draft email</button>
+            </div>
+            <p id="suggestion-help" class="help">Your email app opens with the study link. Tap Send to share it with AED.</p>
+          </form>
+          <p class="help">You can also email <a href="mailto:audioepilepsydigest@gmail.com">audioepilepsydigest@gmail.com</a>.</p>
+        </section>
+        <p class="scope">Search covers indexed citations from published AED episodes. A surname match can belong to more than one author.</p>
+      </div>
+    </main>
+    <footer><a class="exit" href="./">Open study lookup</a><a href="https://audioepilepsydigest.com/">Explore AED episodes</a></footer>
+  </div>
+  <script src="studies.js" defer></script>
+  <script src="poster.js" defer></script>
+</body>
+</html>

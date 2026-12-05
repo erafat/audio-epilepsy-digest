@@ -1,0 +1,126 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,600&display=swap');
+
+:root {
+  color-scheme: light;
+  --paper: #faf5e8;
+  --ink: #15191f;
+  --muted: #5a564a;
+  --rule: #b8ad97;
+  --accent: #a63323;
+  --serif: Newsreader, Georgia, serif;
+  --sans: "IBM Plex Sans", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1.0625rem/1.5 var(--sans);
+}
+[hidden] { display: none !important; }
+a { color: var(--accent); text-underline-offset: .18em; }
+:focus-visible { outline: 3px solid #1f5a5f; outline-offset: 4px; }
+.page { width: min(100% - 3rem, 65rem); margin: auto; }
+.masthead, footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.brand {
+  font: 600 clamp(1.2rem, 3vw, 1.55rem)/1 var(--serif);
+  text-decoration: none;
+  color: var(--ink);
+}
+.screen-link { font-size: .9rem; }
+.hero { padding: clamp(2rem, 6vw, 4.8rem) 0 1.65rem; }
+h1, h2, h3 { font-family: var(--serif); }
+h1 {
+  font-size: clamp(2.85rem, 8.1vw, 6.9rem);
+  font-weight: 600;
+  letter-spacing: -.052em;
+  line-height: .99;
+  margin: 0;
+  max-width: 13.5ch;
+}
+h1 em { color: var(--accent); font-weight: inherit; }
+.intro { color: var(--muted); margin: .9rem 0 0; max-width: 34ch; }
+.interaction { max-width: 43rem; padding-bottom: .7rem; }
+label { display: block; font-weight: 600; margin-bottom: .4rem; }
+.field { display: flex; align-items: stretch; gap: .45rem; flex-wrap: wrap; }
+input, button {
+  font: inherit;
+  min-height: 3.15rem;
+  border-radius: .2rem;
+}
+input {
+  flex: 1 1 15rem;
+  min-width: 0;
+  padding: .62rem .8rem;
+  border: 1px solid #796f60;
+  color: var(--ink);
+  background: #fffdf8;
+}
+button {
+  padding: .62rem 1.1rem;
+  border: 1px solid transparent;
+  font-weight: 600;
+  color: white;
+  background: var(--accent);
+  cursor: pointer;
+}
+button:hover { background: #832417; }
+#status:empty { margin: 0; }
+#status { margin: .85rem 0; font-weight: 600; }
+.match {
+  border-top: 1px solid var(--rule);
+  padding: .9rem 0;
+}
+.match h3 { font-size: 1.45rem; line-height: 1.2; margin: 0; }
+.match p { margin: .3rem 0; }
+.match ul { padding-left: 1.15rem; margin: .5rem 0 0; }
+.match li + li { margin-top: .45rem; }
+.authors, .help, .scope { color: var(--muted); font-size: .925rem; overflow-wrap: anywhere; }
+.suggest { border-top: 1px solid var(--rule); margin-top: 1.8rem; padding-top: 1.3rem; }
+.suggest h2 { font-size: 2rem; line-height: 1; margin: 0 0 .35rem; }
+.suggest p { margin: .45rem 0 .75rem; }
+.scope { margin: 1.2rem 0 0; }
+footer { margin-top: 1.2rem; border-top: 1px solid var(--rule); border-bottom: 0; font-size: .9rem; }
+.scan, .exit, .display .screen-link, .display .interaction { display: none; }
+
+.display .page { width: min(100% - 3rem, 95rem); min-height: 100svh; display: flex; flex-direction: column; }
+.display main { flex: 1; display: grid; align-items: center; }
+.display .hero { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: center; gap: clamp(1.2rem, 4vw, 5rem); }
+.display h1 { font-size: clamp(3rem, 8vw, 10rem); }
+.display .intro { font-size: clamp(1.15rem, 2.25vw, 2rem); }
+.display footer { justify-content: space-between; }
+.display .exit { display: inline; }
+.display .scan {
+  display: block;
+  justify-self: center;
+  text-align: center;
+  margin: 0;
+  max-width: 100%;
+}
+.scan img {
+  display: block;
+  width: min(100%, 44svh, 26rem);
+  height: auto;
+  margin: 0 auto;
+  outline: 1px solid var(--rule);
+}
+.scan figcaption { font-size: clamp(1.1rem, 2.3vw, 1.75rem); font-weight: 700; margin-top: .75rem; }
+.address { display: inline-block; font-size: clamp(.86rem, 1.5vw, 1.16rem); overflow-wrap: anywhere; }
+
+@media (max-width: 650px) {
+  .page, .display .page { width: calc(100% - 2rem); }
+  .display .hero { grid-template-columns: 1fr; gap: 1.5rem; }
+  .display .scan { justify-self: start; }
+  .scan img { width: min(72vw, 18rem); }
+}
+@media (max-width: 350px) {
+  .field button { width: 100%; }
+}
